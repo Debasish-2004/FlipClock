@@ -29,6 +29,7 @@
   margin: 0;
   background: linear-gradient(135deg, #e0e0e0 0%, #888 100%);
   -webkit-background-clip: text;
+  background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
@@ -147,7 +148,56 @@
   text-align: center;
 }
 
-/* Mobile Landscape Mode */
+/* Full Screen Mode Styles */
+.app-container.full-screen-mode {
+  padding: 0;
+  margin: 0;
+  max-width: none;
+  width: 100vw;
+  height: 100vh;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  background-color: #121212;
+  /* Ensure background is solid */
+}
+
+/* Toggle Button Styling */
+.fullscreen-toggle-btn {
+  margin-top: 20px;
+  background-color: transparent;
+  border: 1px solid #333;
+  color: #888;
+  padding: 8px 16px;
+  border-radius: 20px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  transition: all 0.2s ease;
+}
+
+.fullscreen-toggle-btn:hover {
+  border-color: #666;
+  color: #ddd;
+}
+
+/* Button in full screen mode */
+.fullscreen-toggle-btn.on-screen {
+  position: absolute;
+  bottom: 20px;
+  right: 20px;
+  z-index: 100;
+  background-color: rgba(0, 0, 0, 0.5);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: rgba(255, 255, 255, 0.6);
+  backdrop-filter: blur(4px);
+}
+
+.fullscreen-toggle-btn.on-screen:hover {
+  background-color: rgba(0, 0, 0, 0.8);
+  color: white;
+}
+
+/* Mobile Landscape Mode - Auto Full Width */
 @media only screen and (orientation: landscape) and (max-height: 600px) {
   .app-container {
     padding: 0;
@@ -171,13 +221,22 @@
     left: 0;
     background-color: #121212;
     z-index: 50;
-    /* Below StatusLight (1000) and SettingsModal (1000) */
+    /* Center content */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
   }
 
-  .timer-controls {
+  /* Hide the manual toggle in this specific auto-landscape view if desired, 
+     or keep it to allow user to exit if they entered via button? 
+     Actually, if we force this view via media query, the button might look distinct. 
+     Let's style the toggle button to be unobtrusive here too.
+  */
+  .fullscreen-toggle-btn {
     position: absolute;
-    bottom: 30px;
-    width: 100%;
-    z-index: 51;
+    bottom: 20px;
+    right: 20px;
+    z-index: 60;
   }
 }

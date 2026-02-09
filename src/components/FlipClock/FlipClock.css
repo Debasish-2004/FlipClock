@@ -29,9 +29,21 @@
 /* Mobile Landscape Scaling */
 @media only screen and (orientation: landscape) and (max-height: 600px) {
     .flip-clock {
-        transform: scale(1.5);
+        /* Scale based on viewport height mostly in landscape */
+        transform: scale(min(1.5, calc(100vh / 200)));
         transform-origin: center;
-        height: 100%;
-        /* Take full height to center properly */
     }
+}
+
+/* Full Screen Mode Scaling */
+.app-container.full-screen-mode .flip-clock {
+    /* Use a large scale that fits the screen */
+    /* We can iterate on this logic. 100vw approach: */
+    transform: scale(min(2.5, calc(100vw / 350)));
+    /* Base width approx 300-400px */
+}
+
+/* Ensure digits don't wrap unexpectedly */
+.flip-clock {
+    white-space: nowrap;
 }
