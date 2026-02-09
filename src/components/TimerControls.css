@@ -1,0 +1,39 @@
+.timer-controls {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+    margin-top: 20px;
+}
+
+.control-btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 24px;
+    font-size: 1.2rem;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: transform 0.1s, opacity 0.2s;
+    font-weight: 600;
+}
+
+.control-btn:active {
+    transform: scale(0.95);
+}
+
+.start-btn,
+.resume-btn {
+    background-color: #4CAF50;
+    color: white;
+}
+
+.pause-btn {
+    background-color: #FFC107;
+    color: #333;
+}
+
+.stop-btn {
+    background-color: #F44336;
+    color: white;
+}

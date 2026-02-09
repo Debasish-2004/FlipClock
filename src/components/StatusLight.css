@@ -1,0 +1,25 @@
+.status-light {
+    position: fixed;
+    top: 50%;
+    right: 20px;
+    /* Side of the screen */
+    transform: translateY(-50%);
+    width: 15px;
+    height: 15px;
+    border-radius: 50%;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+    transition: background-color 0.3s ease, box-shadow 0.3s ease;
+    z-index: 1000;
+}
+
+.status-light.running {
+    background-color: #4CAF50;
+    /* Green */
+    box-shadow: 0 0 15px #4CAF50;
+}
+
+.status-light.stopped {
+    background-color: #F44336;
+    /* Red */
+    box-shadow: 0 0 15px #F44336;
+}

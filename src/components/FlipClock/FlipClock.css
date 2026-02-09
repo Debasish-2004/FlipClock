@@ -1,0 +1,37 @@
+.flip-clock {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 20px;
+}
+
+.flip-group {
+    display: flex;
+    gap: 5px;
+}
+
+.flip-separator {
+    font-size: 80px;
+    color: #ddd;
+    margin: 0 10px;
+    padding-bottom: 20px;
+    /* animation: blink 1s infinite step-start; removed per user request */
+    /* Optional blinking */
+}
+
+@keyframes blink {
+    50% {
+        opacity: 0;
+    }
+}
+
+/* Mobile Landscape Scaling */
+@media only screen and (orientation: landscape) and (max-height: 600px) {
+    .flip-clock {
+        transform: scale(1.5);
+        transform-origin: center;
+        height: 100%;
+        /* Take full height to center properly */
+    }
+}
