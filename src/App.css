@@ -229,10 +229,10 @@
   }
 
   /* Hide the manual toggle in this specific auto-landscape view if desired, 
-     or keep it to allow user to exit if they entered via button? 
-     Actually, if we force this view via media query, the button might look distinct. 
-     Let's style the toggle button to be unobtrusive here too.
-  */
+      or keep it to allow user to exit if they entered via button? 
+      Actually, if we force this view via media query, the button might look distinct. 
+      Let's style the toggle button to be unobtrusive here too.
+   */
   .fullscreen-toggle-btn {
     position: absolute;
     bottom: 20px;
